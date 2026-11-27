@@ -19,7 +19,7 @@ See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Go
     </div>
     <div class="publication-content">
         <div class="publication-title">{{ pub.title }}</div>
-        <div class="publication-authors">{{ pub.authors }}</div>
+        <div class="publication-authors">{{ pub.authors | escape | replace: "Matthew H. Taylor", "<strong>Matthew H. Taylor</strong>" }}</div>
         <div class="publication-venue">{{ pub.status | default: pub.venue }}{% unless pub.status %}, {{ pub.year }}{% endunless %}</div>
         {% if pub.description %}
         <div class="publication-description">{{ pub.description }}</div>

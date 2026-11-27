@@ -1,6 +1,6 @@
 - title: "Robustness Margins for Local Visual Perturbations in Vision-Language-Action Policies with Flow Matching"
   authors: "Matthew H. Taylor, Hongzhan Yu, Sicun Gao"
-  status: "Under review"
+  status: "Under review at ICLR 2027"
   year: 2026
   image: "/assets/img/publications/vla-robustness-margins.png"
   image_alt: "Figure 1. Clean and perturbed visual inputs lead from the same noise sample to different robot actions. The green band bounds the error of the first-order prediction."
@@ -9,7 +9,7 @@
 
 - title: "Why Can Latent Dynamics Models Adapt to Visual Shifts from a Few Examples?"
   authors: "Hongzhan Yu, Matthew H. Taylor, Sicun Gao"
-  status: "Under review"
+  status: "Under review at ICLR 2027"
   year: 2026
   image: "/assets/img/publications/latent-dynamics-adaptation.png"
   image_alt: "Figure 1 excerpt comparing rapid adaptation with a structured correction and slower adaptation with a more complex correction."

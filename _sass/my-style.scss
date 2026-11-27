@@ -93,19 +93,16 @@
 
 .publication-teaser img {
   display: block;
-  width: auto;
+  width: 200px;
   height: auto;
   max-width: 100%;
-  max-height: 136px;
+  aspect-ratio: 50 / 39;
+  object-fit: contain;
+  background: white;
   margin: 0 auto;
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   transition: transform 0.2s ease;
-}
-
-/* Give the near-square VLA diagram the same visual area as the wider plots. */
-.publication-teaser img[src$="/vla-robustness-margins.png"] {
-  max-height: 156px;
 }
 
 .publication-teaser img:hover {
