@@ -3,7 +3,7 @@ layout: about
 title: Research
 ---
 
-<h2 id="publications">Selected Publications</h2>
+<h2 id="publications">Selected Research</h2>
 
 See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Google Scholar</a> page for a more up to date list of publications.
 
@@ -11,21 +11,24 @@ See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Go
 {% for pub in publications %}
 <div class="publication-item">
     <div class="publication-teaser">
-        <a href="{{pub.links.paper}}">
+        <a href="{{ pub.links.paper | default: pub.image }}">
             <img
             src="{{pub.image}}"
-            alt="{{pub.title}} publication teaser"
+            alt="{% if pub.image_alt %}{{ pub.image_alt | escape }}{% else %}{{ pub.title | escape }} publication teaser{% endif %}"
             />
         </a>
     </div>
     <div class="publication-content">
         <div class="publication-title">{{ pub.title }}</div>
         <div class="publication-authors">{{ pub.authors }}</div>
-        <div class="publication-venue">{{ pub.venue }}, {{ pub.year }}</div>
+        <div class="publication-venue">{{ pub.status | default: pub.venue }}{% unless pub.status %}, {{ pub.year }}{% endunless %}</div>
         {% if pub.description %}
         <div class="publication-description">{{ pub.description }}</div>
         {% endif %}
         <div class="publication-links">
+            {% if pub.links.openreview %}
+            <a href="{{ pub.links.openreview }}">OpenReview</a>
+            {% endif %}
             {% if pub.links.paper %}
             <a href="{{pub.links.paper}}"><i class="fas fa-file-pdf"></i> Paper</a>
             {% endif %}
