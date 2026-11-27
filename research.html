@@ -7,11 +7,10 @@ title: Research
 
 See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Google Scholar</a> page for a more up to date list of publications.
 
-{% assign publications = site.data.publications | sort: "year" | reverse %}
-{% for pub in publications %}
+{% for pub in site.data.publications %}
 <div class="publication-item">
     <div class="publication-teaser">
-        <a href="{{ pub.links.paper | default: pub.image }}">
+        <a class="no-push-state" href="{{ pub.links.pdf | default: pub.links.paper }}" aria-label="Read {{ pub.title | escape }} (PDF)">
             <img
             src="{{pub.image}}"
             alt="{% if pub.image_alt %}{{ pub.image_alt | escape }}{% else %}{{ pub.title | escape }} publication teaser{% endif %}"
@@ -30,7 +29,7 @@ See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Go
             <a href="{{ pub.links.openreview }}">OpenReview</a>
             {% endif %}
             {% if pub.links.paper %}
-            <a href="{{pub.links.paper}}"><i class="fas fa-file-pdf"></i> Paper</a>
+            <a class="no-push-state" href="{{pub.links.paper}}"><i class="fas fa-file-pdf"></i> Paper</a>
             {% endif %}
             {% if pub.links.code %}
             <a href="{{pub.links.code}}"><i class="fab fa-github"></i> Code</a>

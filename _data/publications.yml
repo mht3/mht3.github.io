@@ -5,7 +5,17 @@
   image: "/assets/img/publications/vla-robustness-margins.png"
   image_alt: "Figure 1. Clean and perturbed visual inputs lead from the same noise sample to different robot actions. The green band bounds the error of the first-order prediction."
   links:
+    pdf: "/assets/pdf/vla-robustness-margins.pdf"
     openreview: "https://openreview.net/forum?id=QZ2L5vOWsu"
+
+- title: "Why Can Latent Dynamics Models Adapt to Visual Shifts from a Few Examples?"
+  authors: "Hongzhan Yu, Matthew H. Taylor, Sicun Gao"
+  status: "Under review"
+  year: 2026
+  image: "/assets/img/publications/latent-dynamics-adaptation.png"
+  image_alt: "Figure 1 excerpt comparing rapid adaptation with a structured correction and slower adaptation with a more complex correction."
+  links:
+    paper: "/assets/pdf/latent-dynamics-adaptation.pdf"
 
 - title: "Advantage Regularization for Imitating Complex Control Policies"
   authors: "Matthew Taylor"
@@ -13,6 +23,7 @@
   year: 2025
   image: "/assets/img/publications/ms_thesis.png"
   links:
+    pdf: "https://escholarship.org/content/qt5sx2v9wg/qt5sx2v9wg.pdf"
     paper: "https://escholarship.org/uc/item/5sx2v9wg"
     # code: "https://github.com/mht3/advantage-regularization-imitation"
     # arxiv: "https://arxiv.org/abs/example"
