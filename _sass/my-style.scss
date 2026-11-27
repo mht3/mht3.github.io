@@ -103,6 +103,11 @@
   transition: transform 0.2s ease;
 }
 
+/* Give the near-square VLA diagram the same visual area as the wider plots. */
+.publication-teaser img[src$="/vla-robustness-margins.png"] {
+  max-height: 156px;
+}
+
 .publication-teaser img:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
