@@ -31,6 +31,9 @@ See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Go
             {% if pub.links.paper %}
             <a class="no-push-state" href="{{pub.links.paper}}"><i class="fas fa-file-pdf"></i> Paper</a>
             {% endif %}
+            {% if pub.links.poster %}
+            <a class="no-push-state" href="{{pub.links.poster}}"><i class="fas fa-image"></i> Poster</a>
+            {% endif %}
             {% if pub.links.code %}
             <a href="{{pub.links.code}}"><i class="fab fa-github"></i> Code</a>
             {% endif %}
