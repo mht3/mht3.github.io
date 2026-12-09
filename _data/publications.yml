@@ -22,7 +22,6 @@
   year: 2026
   image: "/assets/img/publications/flow-descent.png"
   image_alt: "Figure 1. Warm start generation for a given topology: denoising paths from Gaussian noise toward two conditional detector design distributions."
-  description: "Placed 25th of 110 participants and outperformed all seven organizer baselines on mean best feasible loss."
   links:
     paper: "/assets/pdf/NeurIPS_2026_flow_descent.pdf"
     poster: "/assets/pdf/NeurIPS_2026_flow_descent_poster.pdf"

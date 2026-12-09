@@ -10,7 +10,7 @@ See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Go
 {% for pub in site.data.publications %}
 <div class="publication-item">
     <div class="publication-teaser">
-        <a class="no-push-state" href="{{ pub.links.pdf | default: pub.links.paper }}" aria-label="Read {{ pub.title | escape }} (PDF)">
+        <a class="no-push-state" href="{{ pub.links.poster | default: pub.links.pdf | default: pub.links.paper }}" aria-label="{% if pub.links.poster %}View the poster for {{ pub.title | escape }} (PDF){% else %}Read {{ pub.title | escape }} (PDF){% endif %}">
             <img
             src="{{pub.image}}"
             alt="{% if pub.image_alt %}{{ pub.image_alt | escape }}{% else %}{{ pub.title | escape }} publication teaser{% endif %}"
