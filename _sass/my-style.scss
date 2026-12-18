@@ -73,89 +73,73 @@
   vertical-align: middle;
 }
 
-/* New publication format using YAML data - separate from existing pubitem */
 .publication-item {
-  margin: 3em 0;
-  line-height: 1.4em;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5em;
+  display: grid;
+  grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.4rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border-color, #aaa);
 }
 
 .publication-teaser {
-  width: 320px;
-  max-width: 40%;
-}
-
-.publication-teaser a {
   display: block;
+  border: 0;
 }
 
 .publication-teaser img {
   display: block;
-  width: 200px;
-  height: auto;
-  max-width: 100%;
-  aspect-ratio: 50 / 39;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
   background: white;
-  margin: 0 auto;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-  transition: transform 0.2s ease;
+  border-radius: 3px;
+  margin: 0;
 }
 
-.publication-teaser img:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+.publication-venue {
+  font-size: .76em;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 
-.publication-content {
-  flex: 1;
-  min-width: 0;
-}
-
-.publication-title {
-  margin-bottom: 0.5em;
-  line-height: 1.2em;
-  font-weight: bold;
+.publication-item .publication-title {
+  margin: .3rem 0 .4rem;
+  font-size: 1.18em;
+  line-height: 1.25;
 }
 
 .publication-title a {
-  color: inherit;
-  text-decoration: none;
+  border: 0;
 }
 
 .publication-title a:hover {
   text-decoration: underline;
 }
 
-.publication-authors,
-.publication-venue {
-  font-size: 95%;
-  margin-bottom: 0.75em;
-}
-
-.publication-description {
-  font-size: 90%;
-  margin-bottom: 0.8em;
-  line-height: 1.4em;
+.publication-authors {
+  line-height: 1.45;
 }
 
 .publication-links {
-  font-size: 85%;
   display: flex;
-  gap: 1em;
   flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: .5rem;
+  font-size: .88em;
 }
 
-.publication-links a {
-  padding: 0.2em 0.4em;
-  border-radius: 3px;
-}
+@media (max-width: 36rem) {
+  .publication-item {
+    grid-template-columns: 1fr;
+    gap: .75rem;
+  }
 
-.publication-links i {
-  margin-right: 0.3em;
+  .publication-teaser {
+    width: 11rem;
+    max-width: 100%;
+  }
 }
 
 /* Collapsible details styling */
@@ -230,27 +214,3 @@ details[open] summary {
   max-width: 100%;
   height: auto;
 }
-
-/* Mobile responsive styles for publications */
-@media (max-width: 768px) {
-  .publication-item {
-    flex-direction: column;
-    gap: 1em;
-    text-align: center;
-  }
-  
-  .publication-teaser {
-    align-self: center;
-    max-width: 100%;
-  }
-  
-  .publication-content {
-    text-align: left;
-  }
-  
-  .publication-links {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-}
-

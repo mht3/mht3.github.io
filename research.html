@@ -3,53 +3,21 @@ layout: about
 title: Research
 ---
 
-<h2 id="publications">Selected Research</h2>
-
-See my <a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&hl=en">Google Scholar</a> page for a more up to date list of publications.
+<h2 id="publications">Selected Publications</h2>
+<p><a href="https://scholar.google.com/citations?user=9e2G0_0AAAAJ&amp;hl=en">Full list on Google Scholar</a></p>
 
 {% for pub in site.data.publications %}
-<div class="publication-item">
-    <div class="publication-teaser">
-        <a class="no-push-state" href="{{ pub.links.poster | default: pub.links.pdf | default: pub.links.paper }}" aria-label="{% if pub.links.poster %}View the poster for {{ pub.title | escape }} (PDF){% else %}Read {{ pub.title | escape }} (PDF){% endif %}">
-            <img
-            src="{{pub.image}}"
-            alt="{% if pub.image_alt %}{{ pub.image_alt | escape }}{% else %}{{ pub.title | escape }} publication teaser{% endif %}"
-            />
-        </a>
-    </div>
-    <div class="publication-content">
-        <div class="publication-title">{{ pub.title }}</div>
-        <div class="publication-authors">{{ pub.authors | escape | replace: "Matthew H. Taylor", "<strong>Matthew H. Taylor</strong>" }}</div>
-        <div class="publication-venue">{{ pub.status | default: pub.venue }}{% unless pub.status %}, {{ pub.year }}{% endunless %}</div>
-        {% if pub.description %}
-        <div class="publication-description">{{ pub.description }}</div>
-        {% endif %}
-        <div class="publication-links">
-            {% if pub.links.openreview %}
-            <a href="{{ pub.links.openreview }}">OpenReview</a>
-            {% endif %}
-            {% if pub.links.paper %}
-            <a class="no-push-state" href="{{pub.links.paper}}"><i class="fas fa-file-pdf"></i> Paper</a>
-            {% endif %}
-            {% if pub.links.poster %}
-            <a class="no-push-state" href="{{pub.links.poster}}"><i class="fas fa-image"></i> Poster</a>
-            {% endif %}
-            {% if pub.links.code %}
-            <a href="{{pub.links.code}}"><i class="fab fa-github"></i> Code</a>
-            {% endif %}
-            {% if pub.links.arxiv %}
-            <a href="{{pub.links.arxiv}}"><i class="fas fa-external-link-alt"></i> arXiv</a>
-            {% endif %}
-            {% if pub.links.bibtex %}
-            <a href="{{pub.links.bibtex}}"><i class="fas fa-quote-left"></i> BibTeX</a>
-            {% endif %}
-        </div>
-    </div>
-</div>
+  {% unless pub.section == "other" %}
+    {% include publication.html pub=pub %}
+  {% endunless %}
 {% endfor %}
 
 <details>
 <summary><h2 style="display: inline;">Other Projects</h2></summary>
+{% assign other_publications = site.data.publications | where: "section", "other" %}
+{% for pub in other_publications %}
+  {% include publication.html pub=pub %}
+{% endfor %}
 
 <!-- Approximate Lyapunov Control Project -->
 <div class="pubitem">

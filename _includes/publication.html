@@ -1,0 +1,21 @@
+{% assign publication = include.pub %}
+{% assign document_url = publication.links.poster | default: publication.links.pdf | default: publication.links.paper %}
+<article class="publication-item">
+  <a class="publication-teaser no-push-state" href="{{ document_url }}" aria-label="View {% if publication.links.poster %}poster{% else %}paper{% endif %} for {{ publication.title | escape }} (PDF)">
+    <img src="{{ publication.image }}" alt="{{ publication.image_alt | default: publication.title | escape }}">
+  </a>
+  <div>
+    <div class="publication-venue">{{ publication.venue | escape }} {{ publication.year }}</div>
+    <h3 class="publication-title"><a class="no-push-state" href="{{ document_url }}">{{ publication.title | escape }}</a></h3>
+    <div class="publication-authors">{{ publication.authors | escape | replace: "Matthew H. Taylor", "<strong>Matthew H. Taylor</strong>" | replace: "Matthew Taylor", "<strong>Matthew Taylor</strong>" }}</div>
+    {% if publication.description %}<p>{{ publication.description | escape }}</p>{% endif %}
+    <div class="publication-links">
+      {% if publication.links.paper %}<a class="no-push-state" href="{{ publication.links.paper }}">Paper</a>{% endif %}
+      {% if publication.links.openreview %}<a href="{{ publication.links.openreview }}">OpenReview</a>{% endif %}
+      {% if publication.links.poster %}<a class="no-push-state" href="{{ publication.links.poster }}">Poster</a>{% endif %}
+      {% if publication.links.code %}<a href="{{ publication.links.code }}">Code</a>{% endif %}
+      {% if publication.links.arxiv %}<a href="{{ publication.links.arxiv }}">arXiv</a>{% endif %}
+      {% if publication.links.bibtex %}<a href="{{ publication.links.bibtex }}">BibTeX</a>{% endif %}
+    </div>
+  </div>
+</article>
