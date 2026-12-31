@@ -1,0 +1,95 @@
+---
+layout: null
+title: Robustness Margins for Local Visual Perturbations in Vision-Language-Action Policies with Flow Matching
+description: How do small camera changes affect a robot’s actions? We derive a local Wasserstein-2 bound for flow-matching VLA policies and test it on LIBERO.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="https://mht3.github.io/vla-flow-robustness/">
+  <meta property="og:title" content="{{ page.title }}">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:image" content="https://mht3.github.io/vla-flow-robustness/figure1.png">
+  <meta name="citation_title" content="{{ page.title }}">
+  <meta name="citation_author" content="Matthew H. Taylor">
+  <meta name="citation_author" content="Hongzhan Yu">
+  <meta name="citation_author" content="Sicun Gao">
+  <meta name="citation_publication_date" content="2026/12/30">
+  <meta name="citation_arxiv_id" content="2612.47505">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.47505">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,700%7CNoto+Sans:400,700&amp;display=swap">
+  <style>
+    body { margin: 0; color: #444; font: 1rem/1.6 'Noto Sans', sans-serif; }
+    a { color: #097ab9; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header, figure, section { margin: auto; width: min(92%, 960px); text-align: center; }
+    header { font: 1.25rem/1.5 'Google Sans', sans-serif; }
+    nav { padding: 12px 0 24px; }
+    nav a { color: #444; font-size: 1rem; }
+    h1, h2 { color: #363636; line-height: 1.15; text-wrap: balance; }
+    h1 { font-size: clamp(1.85rem, 4.6vw, 3rem); margin: 0 auto 1.25rem; }
+    h2 { font-size: 2rem; margin: 0 0 1.25rem; }
+    .authors a { display: inline-block; }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 36px; }
+    .links a { font-size: 1rem; background: #363636; color: white; border-radius: 2rem; padding: 8px 20px; }
+    .links a:hover { background: #111; }
+    img { display: block; width: 100%; height: auto; }
+    figcaption, section { max-width: 780px; margin: 1rem auto 3rem; text-align: left; }
+    h2 { text-align: center; }
+    pre { background: #f5f5f5; padding: 1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    footer { background: #fafafa; text-align: center; padding: 2rem 1rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <nav><a href="/research/">← More research</a></nav>
+      <h1>{{ page.title }}</h1>
+      <div class="authors">
+        <a href="/">Matthew H. Taylor</a>,
+        <a href="https://arxiv.org/search/?searchtype=author&amp;query=Yu%2C+Hongzhan">Hongzhan Yu</a>,
+        <a href="https://scungao.github.io/">Sicun Gao</a>
+      </div>
+      <div>University of California, San Diego</div>
+      <strong>ICLR 2027</strong>
+      <div class="links">
+        <a href="https://arxiv.org/abs/2612.47505">arXiv</a>
+        <a href="https://github.com/mht3/vla_flow_robustness">Code</a>
+        <a href="#citation">BibTeX</a>
+      </div>
+    </header>
+    <figure>
+      <a href="figure1.png"><img src="figure1.png" width="1563" height="730" alt="Clean and perturbed flows start from identical noise and end at different robot actions. The green tube bounds deviations from the dashed first-order prediction."></a>
+      <figcaption><strong>Same noise, different camera inputs.</strong> We follow two action samples from the same starting point. The dashed line predicts how the flow responds to the visual change. The green region bounds the error in that prediction.</figcaption>
+    </figure>
+    <section>
+      <h2>How much can a visual change alter a robot’s actions?</h2>
+      <p>A vision-language-action (VLA) policy can sample several plausible movements for the same scene and instruction. When a camera image changes slightly, how far can the distribution of those movements shift?</p>
+      <p>We derive a local bound on the Wasserstein-2 distance between the original and perturbed action distributions. At each flow-matching step, we use the Jacobian to estimate how a change in visual conditioning affects the action trajectory. We then bound the nonlinear error and estimate how often the perturbed policy stays within a region of typical clean actions.</p>
+      <p>The analysis concerns the next chunk of actions at a fixed observation. Predicting whether the robot completes the entire task requires additional information about the rollout.</p>
+    </section>
+    <section>
+      <h2>What we found on LIBERO</h2>
+      <p>We tested π<sub>0.5</sub> with six changes to the wrist-camera image. At the smallest context displacement we tested (‖Δc‖<sub>F</sub> = 100), the numerical bound was within a factor of about 1.8 of the measured shift across all six perturbations and both observations.</p>
+      <p><strong>The direction of the change matters.</strong> At a matched context displacement of 500, adding noise to a patch of the black-bowl image shifted the action distribution six times as far as changing contrast (1.2 versus 0.20). For the cream-cheese image, contrast had the larger effect. The bound became looser at larger displacements. <a href="https://arxiv.org/html/2612.47505v1#S6">See Table 1 and the full results.</a></p>
+    </section>
+    <section id="citation">
+      <h2>BibTeX</h2>
+      <pre><code>@misc{taylor2026robustnessmarginslocalvisual,
+  title={Robustness Margins for Local Visual Perturbations in Vision-Language-Action Policies with Flow Matching},
+  author={Matthew H. Taylor and Hongzhan Yu and Sicun Gao},
+  year={2026},
+  eprint={2612.47505},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.47505},
+}</code></pre>
+    </section>
+  </main>
+  <footer>Adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> website template under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</footer>
+</body>
+</html>
