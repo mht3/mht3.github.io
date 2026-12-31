@@ -22,6 +22,7 @@ description: A direction-sensitive framework for analyzing how visual perturbati
   <meta name="citation_arxiv_id" content="2612.47505">
   <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.47505">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans:400,700%7CNoto+Sans:400,700&amp;display=swap">
+  <script defer src="animations.js"></script>
   <style>
     body { margin: 0; color: #444; font: 1rem/1.6 'Noto Sans', sans-serif; }
     a { color: #097ab9; text-decoration: none; }
@@ -40,8 +41,42 @@ description: A direction-sensitive framework for analyzing how visual perturbati
     .links a { font-size: 1rem; background: #363636; color: white; border-radius: 2rem; padding: 8px 20px; }
     .links a:hover { background: #111; }
     figure { margin: 0; }
-    figure > a, .panels > a { display: block; cursor: zoom-in; }
-    img { display: block; width: 100%; height: auto; }
+    figure > a, .panels > a, .animation > a { display: block; cursor: zoom-in; }
+    img, canvas { display: block; width: 100%; height: auto; }
+    .animation { min-width: 0; }
+    .animation > a { position: relative; }
+    @media screen {
+      .animation:has(canvas) img { position: absolute; inset: 0; height: 100%; opacity: 0; }
+    }
+    .controls {
+      display: grid; grid-template-columns: 2rem minmax(5rem, 1fr) auto;
+      align-items: center; gap: .75rem; margin: .65rem auto 0;
+      max-width: 42rem; font-size: .9rem; color: #454e57; text-align: left;
+    }
+    .controls span { min-width: 19rem; }
+    .controls input { width: 100%; height: 2rem; margin: 0; accent-color: #097ab9; cursor: pointer; }
+    .controls button {
+      display: grid; place-items: center; width: 2rem; height: 2rem;
+      border: 0; border-radius: 50%; background: #363636; cursor: pointer;
+    }
+    .controls button:hover { background: #097ab9; }
+    .controls button::after {
+      content: ""; border: solid transparent; border-width: 6px 0 6px 10px;
+      border-left-color: white; margin-left: 2px;
+    }
+    .controls button.playing::after {
+      width: 4px; height: 12px; margin: 0; border: solid white; border-width: 0 3px;
+    }
+    #libero .controls span { min-width: 12rem; font-variant-numeric: tabular-nums; }
+    #libero .full-figure { font-size: .875rem; margin-top: .25rem; }
+    @media print {
+      .animation canvas, .controls, .full-figure { display: none; }
+    }
+    @media (max-width: 38rem) {
+      .controls { grid-template-columns: 2rem 1fr; gap: 0 .7rem; font-size: .84rem; }
+      .controls button { grid-row: 1 / 3; }
+      .controls span { grid-area: 1 / 2; min-width: 0; }
+    }
     figcaption { max-width: 780px; margin: 1rem auto 0; text-align: left; }
     .theorem figure > a { max-width: 660px; margin: auto; }
     .panels { display: grid; gap: 1.5rem; align-items: center; }
@@ -72,7 +107,9 @@ description: A direction-sensitive framework for analyzing how visual perturbati
       </div>
     </header>
     <figure class="teaser">
-      <a href="figure1.png"><img src="figure1.png" width="1563" height="730" alt="Clean and perturbed flows start from identical noise and end at different robot actions. The green tube bounds deviations from the dashed first-order prediction."></a>
+      <div class="animation" id="flow">
+        <a href="figure1.png"><img src="figure1.png" width="1563" height="730" alt="Clean and perturbed flows start from identical noise and end at different robot actions. The green tube bounds deviations from the dashed first-order prediction."></a>
+      </div>
       <figcaption>
         We introduce a <strong>direction-sensitive framework for analyzing VLA action distributions</strong>.
         Both flows start from the same noise. The dashed curve predicts the perturbed path to first order,
@@ -95,9 +132,11 @@ description: A direction-sensitive framework for analyzing how visual perturbati
       <h2>LIBERO simulation</h2>
       <figure>
         <div class="panels">
-          <a href="figure2.webp">
-            <img loading="lazy" src="figure2.webp" width="1980" height="1039" alt="LIBERO bowl and cream-cheese scenes with changes in brightness, contrast, patch noise, blur, saturation and warping.">
-          </a>
+          <div class="animation" id="libero">
+            <a href="figure2.webp">
+              <img loading="lazy" src="figure2.webp" width="1980" height="1039" alt="LIBERO bowl and cream-cheese scenes with changes in brightness, contrast, patch noise, blur, saturation and warping.">
+            </a>
+          </div>
           <a href="figure3.webp">
             <img loading="lazy" src="figure3.webp" width="1980" height="1260" alt="Black-bowl task. The estimated bound tracks the measured action shift at small context changes and grows looser for larger changes, especially saturation and warping.">
           </a>
@@ -142,9 +181,11 @@ description: A direction-sensitive framework for analyzing how visual perturbati
     <section>
       <h2>Action retention</h2>
       <figure>
-        <a href="figure5.webp">
-          <img loading="lazy" src="figure5.webp" width="1980" height="670" alt="Clean and perturbed actions projected onto the first three principal components. The gray region contains about 95% of clean actions.">
-        </a>
+        <div class="animation" id="retention">
+          <a href="figure5.webp">
+            <img loading="lazy" src="figure5.webp" width="1980" height="670" alt="Clean and perturbed actions projected onto the first three principal components. The gray region contains about 95% of clean actions.">
+          </a>
+        </div>
         <figcaption>
           After a small brightness change, <strong>94.4%</strong> of sampled actions stayed in the region
           containing about 95% of clean actions. The estimated lower bound was <strong>82%</strong>.
