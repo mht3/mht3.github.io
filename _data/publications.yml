@@ -5,7 +5,6 @@
   image: "/assets/img/publications/vla-robustness-margins.png"
   image_alt: "Figure 1. Clean and perturbed visual inputs lead from the same noise sample to different robot actions. The green band bounds the error of the first-order prediction."
   links:
-    paper: "/assets/pdf/vla-robustness-margins.pdf"
     arxiv: "https://arxiv.org/abs/2612.47505"
 
 - title: "Why Can Latent Dynamics Models Adapt to Visual Shifts from a Few Examples?"

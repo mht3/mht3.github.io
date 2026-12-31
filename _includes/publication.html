@@ -1,7 +1,7 @@
 {% assign publication = include.pub %}
-{% assign document_url = publication.links.poster | default: publication.links.pdf | default: publication.links.paper %}
+{% assign document_url = publication.links.poster | default: publication.links.pdf | default: publication.links.paper | default: publication.links.arxiv %}
 <article class="publication-item">
-  <a class="publication-teaser no-push-state" href="{{ document_url }}" aria-label="View {% if publication.links.poster %}poster{% else %}paper{% endif %} for {{ publication.title | escape }} (PDF)">
+  <a class="publication-teaser no-push-state" href="{{ document_url }}" aria-label="View {% if publication.links.poster %}poster{% else %}paper{% endif %} for {{ publication.title | escape }}{% if document_url == publication.links.arxiv %} on arXiv{% else %} (PDF){% endif %}">
     <img src="{{ publication.image }}" alt="{{ publication.image_alt | default: publication.title | escape }}">
   </a>
   <div>
