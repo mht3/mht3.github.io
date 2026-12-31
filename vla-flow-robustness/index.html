@@ -1,7 +1,7 @@
 ---
 layout: null
 title: Robustness Margins for Local Visual Perturbations in Vision-Language-Action Policies with Flow Matching
-description: How do small camera changes affect a robot’s actions? We derive a local Wasserstein-2 bound for flow-matching VLA policies and test it on LIBERO.
+description: A direction-sensitive framework for analyzing how visual perturbations shift VLA action distributions, with results on LIBERO and real robot data from DROID.
 ---
 <!doctype html>
 <html lang="en">
@@ -26,21 +26,30 @@ description: How do small camera changes affect a robot’s actions? We derive a
     body { margin: 0; color: #444; font: 1rem/1.6 'Noto Sans', sans-serif; }
     a { color: #097ab9; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    header, figure, section { margin: auto; width: min(92%, 960px); text-align: center; }
+    main { width: min(92%, 1440px); margin: 0 auto 3rem; }
+    header, .teaser, section { max-width: 960px; margin: auto; text-align: center; }
+    section { margin-top: clamp(2.5rem, 5vw, 4rem); }
     header { font: 1.25rem/1.5 'Google Sans', sans-serif; }
     nav { padding: 12px 0 24px; }
     nav a { color: #444; font-size: 1rem; }
     h1, h2 { color: #363636; line-height: 1.15; text-wrap: balance; }
     h1 { font-size: clamp(1.85rem, 4.6vw, 3rem); margin: 0 auto 1.25rem; }
-    h2 { font-size: 2rem; margin: 0 0 1.25rem; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1.5rem; }
     .authors a { display: inline-block; }
     .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 36px; }
     .links a { font-size: 1rem; background: #363636; color: white; border-radius: 2rem; padding: 8px 20px; }
     .links a:hover { background: #111; }
+    figure { margin: 0; }
+    figure > a, .panels > a { display: block; cursor: zoom-in; }
     img { display: block; width: 100%; height: auto; }
-    figcaption, section { max-width: 780px; margin: 1rem auto 3rem; text-align: left; }
-    h2 { text-align: center; }
-    pre { background: #f5f5f5; padding: 1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    figcaption { max-width: 780px; margin: 1rem auto 0; text-align: left; }
+    .theorem figure > a { max-width: 660px; margin: auto; }
+    .panels { display: grid; gap: 1.5rem; align-items: center; }
+    @media (min-width: 80rem) {
+      .experiment { max-width: none; }
+      .panels { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    pre { background: #f5f5f5; padding: 1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
     footer { background: #fafafa; text-align: center; padding: 2rem 1rem; font-size: .9rem; }
   </style>
 </head>
@@ -62,20 +71,85 @@ description: How do small camera changes affect a robot’s actions? We derive a
         <a href="#citation">BibTeX</a>
       </div>
     </header>
-    <figure>
+    <figure class="teaser">
       <a href="figure1.png"><img src="figure1.png" width="1563" height="730" alt="Clean and perturbed flows start from identical noise and end at different robot actions. The green tube bounds deviations from the dashed first-order prediction."></a>
-      <figcaption><strong>Same noise, different camera inputs.</strong> We follow two action samples from the same starting point. The dashed line predicts how the flow responds to the visual change. The green region bounds the error in that prediction.</figcaption>
+      <figcaption>
+        We introduce a <strong>direction-sensitive framework for analyzing VLA action distributions</strong>.
+        Both flows start from the same noise. The dashed curve predicts the perturbed path to first order,
+        and the green tube bounds the prediction error.
+      </figcaption>
     </figure>
-    <section>
-      <h2>How much can a visual change alter a robot’s actions?</h2>
-      <p>A vision-language-action (VLA) policy can sample several plausible movements for the same scene and instruction. When a camera image changes slightly, how far can the distribution of those movements shift?</p>
-      <p>We derive a local bound on the Wasserstein-2 distance between the original and perturbed action distributions. At each flow-matching step, we use the Jacobian to estimate how a change in visual conditioning affects the action trajectory. We then bound the nonlinear error and estimate how often the perturbed policy stays within a region of typical clean actions.</p>
-      <p>The analysis concerns the next chunk of actions at a fixed observation. Predicting whether the robot completes the entire task requires additional information about the rollout.</p>
+    <section class="theorem">
+      <h2>Theorem 1. Wasserstein-2 bound with tube curvature</h2>
+      <figure>
+        <a href="theorem1.webp">
+          <img src="theorem1.webp" width="1776" height="228" alt="At step k, W₂ between the clean and perturbed distributions is at most the RMS first-order displacement plus the accumulated curvature correction.">
+        </a>
+        <figcaption>
+          Under the <a href="https://arxiv.org/html/2612.47505v1#Thmtheorem1">theorem’s assumptions</a>,
+          we bound the shift at each step using the clean flow, the measured change in visual context, and a correction for curvature.
+        </figcaption>
+      </figure>
+    </section>
+    <section class="experiment">
+      <h2>LIBERO simulation</h2>
+      <figure>
+        <div class="panels">
+          <a href="figure2.webp">
+            <img loading="lazy" src="figure2.webp" width="1980" height="1039" alt="LIBERO bowl and cream-cheese scenes with changes in brightness, contrast, patch noise, blur, saturation and warping.">
+          </a>
+          <a href="figure3.webp">
+            <img loading="lazy" src="figure3.webp" width="1980" height="1260" alt="Black-bowl task. The estimated bound tracks the measured action shift at small context changes and grows looser for larger changes, especially saturation and warping.">
+          </a>
+        </div>
+        <figcaption>
+          For equal-sized changes in visual context (‖Δc‖<sub>F</sub> = 500), patch noise shifted
+          π<sub>0.5</sub>’s action distribution <strong>six times as much as contrast</strong> in the
+          black-bowl scene (1.20 vs. 0.20). In the cream-cheese scene,
+          <a href="https://arxiv.org/html/2612.47505v1#S6.T1">contrast had the larger effect</a>.
+        </figcaption>
+      </figure>
+    </section>
+    <section class="experiment">
+      <h2>Real robot data from DROID</h2>
+      <figure>
+        <div class="panels">
+          <a href="figure10.webp">
+            <img loading="lazy" src="figure10.webp" width="1980" height="1404" alt="Exterior and wrist-camera views of a robot handling a towel, with six perturbations applied to the wrist image.">
+          </a>
+          <a href="figure11.webp">
+            <img loading="lazy" src="figure11.webp" width="1980" height="1260" alt="DROID towel observation. Six plots compare the estimated bound, measured Wasserstein-2 distance and paired RMS shift over eight shared noise draws.">
+          </a>
+        </div>
+        <figcaption>
+          In this towel-handling scene, the estimated bound (blue) tracks the measured action shift (gray)
+          closely for small changes to the wrist-camera image and loosens as the changes grow.
+        </figcaption>
+      </figure>
     </section>
     <section>
-      <h2>What we found on LIBERO</h2>
-      <p>We tested π<sub>0.5</sub> with six changes to the wrist-camera image. At the smallest context displacement we tested (‖Δc‖<sub>F</sub> = 100), the numerical bound was within a factor of about 1.8 of the measured shift across all six perturbations and both observations.</p>
-      <p><strong>The direction of the change matters.</strong> At a matched context displacement of 500, adding noise to a patch of the black-bowl image shifted the action distribution six times as far as changing contrast (1.2 versus 0.20). For the cream-cheese image, contrast had the larger effect. The bound became looser at larger displacements. <a href="https://arxiv.org/html/2612.47505v1#S6">See Table 1 and the full results.</a></p>
+      <h2>Why direction matters</h2>
+      <figure>
+        <a href="figure4.webp">
+          <img loading="lazy" src="figure4.webp" width="1980" height="1476" alt="Curvature ablation for brightness, pixel noise, contrast, zoom, Gaussian blur and saturation. Unrestricted curvature estimates rise faster than the direction-sensitive estimate.">
+        </a>
+        <figcaption>
+          For small perturbations, our bound (blue) closely follows an oracle that uses the actual perturbed
+          trajectory (green). Allowing arbitrary directions in the curvature calculation gives much looser bounds (dashed).
+        </figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>Action retention</h2>
+      <figure>
+        <a href="figure5.webp">
+          <img loading="lazy" src="figure5.webp" width="1980" height="670" alt="Clean and perturbed actions projected onto the first three principal components. The gray region contains about 95% of clean actions.">
+        </a>
+        <figcaption>
+          After a small brightness change, <strong>94.4%</strong> of sampled actions stayed in the region
+          containing about 95% of clean actions. The estimated lower bound was <strong>82%</strong>.
+        </figcaption>
+      </figure>
     </section>
     <section id="citation">
       <h2>BibTeX</h2>
